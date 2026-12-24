@@ -15,10 +15,16 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.RegisteredServiceProvider;
 
 import java.text.DecimalFormat;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 public class DataManager {
 
@@ -34,14 +40,12 @@ public class DataManager {
     }
 
     public void setupHooks() {
-        // Hook Vault Economy
         if (Bukkit.getPluginManager().getPlugin("Vault") != null) {
             RegisteredServiceProvider<Economy> rsp = Bukkit.getServicesManager().getRegistration(Economy.class);
             if (rsp != null) {
                 economy = rsp.getProvider();
             }
         }
-        // Hook LuckPerms
         if (Bukkit.getPluginManager().getPlugin("LuckPerms") != null) {
             try {
                 luckPerms = LuckPermsProvider.get();
@@ -52,7 +56,9 @@ public class DataManager {
     }
 
     public String colorize(String text) {
-        if (text == null || text.isEmpty()) return "";
+        if (text == null || text.isEmpty()) {
+            return "";
+        }
         Matcher matcher = hexPattern.matcher(text);
         StringBuilder buffer = new StringBuilder();
         while (matcher.find()) {
@@ -113,6 +119,7 @@ public class DataManager {
             try {
                 return economy.getBalance(player);
             } catch (Exception ignored) {
+                return 0.0;
             }
         }
         return 0.0;
@@ -175,7 +182,9 @@ public class DataManager {
     }
 
     public String replacePlaceholders(Player player, String text) {
-        if (text == null) return "";
+        if (text == null) {
+            return "";
+        }
         int ping = player.getPing();
         String serverIp = plugin.getConfig().getString("server-ip", "play.minxsmp.net");
         String unclaimedText = plugin.getConfig().getString("scoreboard.unclaimed-text", "Unclaimed");
@@ -205,10 +214,12 @@ public class DataManager {
         players.addAll(Arrays.asList(Bukkit.getOfflinePlayers()));
         players.addAll(Bukkit.getOnlinePlayers());
 
-        String lowerType = type.toLowerCase();
+        String lowerType = (type == null) ? "" : type.toLowerCase();
 
         for (OfflinePlayer p : players) {
-            if (p.getName() == null) continue;
+            if (p.getName() == null) {
+                continue;
+            }
             double value = 0.0;
 
             if (lowerType.equals("kills") || lowerType.equals("topkills")) {
@@ -228,14 +239,17 @@ public class DataManager {
             stats.put(p, value);
         }
 
-        return stats.entrySet().stream()
-                .sorted((a, b) -> Double.compare(b.getValue(), a.getValue()))
-                .limit(limit)
-                .collect(Collectors.toList());
+        List> list = new ArrayList<>(stats.entrySet());
+        list.sort(Comparator.comparingDouble(Map.Entry<OfflinePlayer, Double>::getValue).reversed());
+
+        if (list.size() > limit) {
+            return list.subList(0, limit);
+        }
+        return list;
     }
 
     public String formatStatValue(String type, double value) {
-        String lowerType = type.toLowerCase();
+        String lowerType = (type == null) ? "" : type.toLowerCase();
         if (lowerType.equals("balance") || lowerType.equals("topbalance")) {
             return moneyFormat.format(value);
         } else if (lowerType.equals("playtime") || lowerType.equals("topplaytime")) {
