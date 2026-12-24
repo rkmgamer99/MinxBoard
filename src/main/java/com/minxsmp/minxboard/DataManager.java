@@ -112,7 +112,8 @@ public class DataManager {
         if (economy != null) {
             try {
                 return economy.getBalance(player);
-            } catch (Exception ignored) {}
+            } catch (Exception ignored) {
+            }
         }
         return 0.0;
     }
@@ -204,21 +205,26 @@ public class DataManager {
         players.addAll(Arrays.asList(Bukkit.getOfflinePlayers()));
         players.addAll(Bukkit.getOnlinePlayers());
 
+        String lowerType = type.toLowerCase();
+
         for (OfflinePlayer p : players) {
             if (p.getName() == null) continue;
-            double value = switch (type.toLowerCase()) {
-                case "kills", "topkills" -> getKills(p);
-                case "deaths", "topdeaths" -> getDeaths(p);
-                case "balance", "topbalance" -> getBalance(p);
-                case "playtime", "topplaytime" -> {
-                    try {
-                        yield p.getStatistic(Statistic.PLAY_ONE_MINUTE);
-                    } catch (Exception e) {
-                        yield 0.0;
-                    }
+            double value = 0.0;
+
+            if (lowerType.equals("kills") || lowerType.equals("topkills")) {
+                value = getKills(p);
+            } else if (lowerType.equals("deaths") || lowerType.equals("topdeaths")) {
+                value = getDeaths(p);
+            } else if (lowerType.equals("balance") || lowerType.equals("topbalance")) {
+                value = getBalance(p);
+            } else if (lowerType.equals("playtime") || lowerType.equals("topplaytime")) {
+                try {
+                    value = p.getStatistic(Statistic.PLAY_ONE_MINUTE);
+                } catch (Exception e) {
+                    value = 0.0;
                 }
-                default -> 0.0;
-            };
+            }
+
             stats.put(p, value);
         }
 
@@ -229,10 +235,13 @@ public class DataManager {
     }
 
     public String formatStatValue(String type, double value) {
-        return switch (type.toLowerCase()) {
-            case "balance", "topbalance" -> moneyFormat.format(value);
-            case "playtime", "topplaytime" -> formatPlaytime((long) value);
-            default -> String.valueOf((int) value);
-        };
+        String lowerType = type.toLowerCase();
+        if (lowerType.equals("balance") || lowerType.equals("topbalance")) {
+            return moneyFormat.format(value);
+        } else if (lowerType.equals("playtime") || lowerType.equals("topplaytime")) {
+            return formatPlaytime((long) value);
+        } else {
+            return String.valueOf((int) value);
+        }
     }
 }
