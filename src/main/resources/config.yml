@@ -1,0 +1,123 @@
+# =====================================================================
+# MinxBoard Configuration - All-in-One Plugin for MinxSMP
+# Supports Legacy Colors (&a, &b) and Hex Colors (&#RRGGBB)
+# Reload changes in-game with: /mb reload
+# =====================================================================
+
+server-ip: "play.minxsmp.net"
+update-interval-ticks: 20
+
+# =====================================================================
+# Scoreboard Settings
+# =====================================================================
+scoreboard:
+  enabled: true
+  title-animation-interval-ticks: 10
+  titles:
+    - "&#FFAA00&l◄══ ✦ ᴍɪɴxsᴍᴘ ✦ ══►"
+    - "&#FFD700&l◄══ ✦ ᴍɪɴxsᴍᴘ ✦ ══►"
+    - "&#FFFFFF&l◄══ ✦ ᴍɪɴxsᴍᴘ ✦ ══►"
+    - "&#FFD700&l◄══ ✦ ᴍɪɴxsᴍᴘ ✦ ══►"
+  unclaimed-text: "Unclaimed"
+  no-owner-text: "None"
+  lines:
+    - "  &#555555─── &#FFFF55sᴜʀᴠɪᴠᴀʟ &#555555───"
+    - ""
+    - "  &#AAAAAAɴᴀᴍᴇ: &#FFFFFF%player%"
+    - "  &#AAAAAAʀᴀɴᴋ: %rank%"
+    - "  &#AAAAAAᴍᴏɴᴇʏ: &#55FF55$%money%"
+    - "  &#AAAAAAᴋɪʟʟs: &#FF5555%kills%"
+    - "  &#AAAAAAᴅᴇᴀᴛʜs: &#FF5555%deaths%"
+    - "  &#AAAAAAᴘʟᴀʏᴛɪᴍᴇ: &#55FFFF%playtime%"
+    - "  &#555555─────────────────"
+    - "  &#AAAAAAᴄʟᴀɪᴍ: &#FFAA00%claim_name%"
+    - "  &#AAAAAAᴏᴡɴᴇʀ: &#FFFFFF%claim_owner%"
+    - "  &#AAAAAAʙʟᴏᴄᴋs: &#55FF55%claim_blocks%"
+    - "  &#555555─────────────────"
+    - "    &#FFFF55%server_ip%"
+
+# =====================================================================
+# Custom TAB List Settings
+# =====================================================================
+tab:
+  enabled: true
+  update-interval-ticks: 20
+  header:
+    - ""
+    - "&#FFAA00&l◄══ ✦ ᴍɪɴxsᴍᴘ ✦ ══►"
+    - "&#555555─── &#FFFF55sᴜʀᴠɪᴠᴀʟ &#555555───"
+    - "&#AAAAAAWelcome, &#FFFFFF%player%&#AAAAAA!"
+    - ""
+  footer:
+    - ""
+    - "&#555555─────────────────────────────────"
+    - "&#AAAAAAOnline: &#55FF55%online%&#555555/&#FFFFFF%max_players%   &#555555•   &#AAAAAAPing: %ping_color%%ping%ms"
+    - "&#AAAAAAKills: &#FF5555%kills%   &#555555•   &#AAAAAABalance: &#55FF55$%money%"
+    - "&#FFFF55%server_ip%"
+    - ""
+  player-format: "%rank_prefix% &#FFFFFF%player% %ping_color%%ping%ms"
+  ping-colors:
+    good-max: 80
+    good-color: "&#55FF55"
+    medium-max: 150
+    medium-color: "&#FFFF55"
+    high-color: "&#FF5555"
+
+# =====================================================================
+# Hologram Templates (TextDisplay - Instant Spawn)
+# =====================================================================
+holograms:
+  update-interval-ticks: 100
+  top-limit: 10
+  spawn:
+    lines:
+      - "&#FFAA00&l◄══ ✦ ᴍɪɴxsᴍᴘ ✦ ══►"
+      - "&#555555─── &#FFFF55sᴜʀᴠɪᴠᴀʟ &#555555───"
+      - ""
+      - "&#AAAAAAWelcome to &#FFFFFFMinxSMP&#AAAAAA!"
+      - "&#AAAAAAOnline Players: &#55FF55%online%"
+      - "&#AAAAAAPing: %ping_color%%ping%ms"
+      - ""
+      - "&#FFFF55Use /leaderboard to view top players"
+      - "&#FFAA00%server_ip%"
+  topkills:
+    title: "&#FF5555&l✦ TOP KILLS ✦"
+    line-format: "&#FFAA00#%pos% &#FFFFFF%player% &#555555- &#FF5555%value% Kills"
+  topbalance:
+    title: "&#55FF55&l✦ TOP BALANCE ✦"
+    line-format: "&#FFAA00#%pos% &#FFFFFF%player% &#555555- &#55FF55$%value%"
+  topdeaths:
+    title: "&#FF5555&l✦ TOP DEATHS ✦"
+    line-format: "&#FFAA00#%pos% &#FFFFFF%player% &#555555- &#FF5555%value% Deaths"
+  topplaytime:
+    title: "&#55FFFF&l✦ TOP PLAYTIME ✦"
+    line-format: "&#FFAA00#%pos% &#FFFFFF%player% &#555555- &#55FFFF%value%"
+
+# =====================================================================
+# Leaderboard GUI Settings
+# =====================================================================
+leaderboard-gui:
+  title: "&#FFAA00&lMinxSMP Leaderboards"
+  categories:
+    kills: "&#FF5555&lTop Kills"
+    balance: "&#55FF55&lTop Balance"
+    deaths: "&#FF5555&lTop Deaths"
+    playtime: "&#55FFFF&lTop Playtime"
+
+# =====================================================================
+# Plugin Messages (English Only)
+# =====================================================================
+messages:
+  prefix: "&#FFAA00&lMinxBoard &#555555» &#FFFFFF"
+  no-permission: "&#FF5555You do not have permission to use this command."
+  player-only: "&#FF5555This command can only be used by players."
+  reloaded: "&#55FF55Configuration reloaded successfully!"
+  sb-enabled: "&#55FF55Scoreboard enabled!"
+  sb-disabled: "&#FF5555Scoreboard disabled!"
+  tab-enabled: "&#55FF55Custom TAB list enabled!"
+  tab-disabled: "&#FF5555Custom TAB list disabled!"
+  holo-created: "&#55FF55Hologram '%type%' created at your location!"
+  holo-removed: "&#55FF55Nearest hologram removed!"
+  holo-none-found: "&#FF5555No hologram found within 10 blocks."
+  holo-moved: "&#55FF55Nearest hologram moved to your location!"
+  holo-invalid-type: "&#FF5555Invalid type! Use: spawn, topkills, topbalance, topdeaths, topplaytime"
